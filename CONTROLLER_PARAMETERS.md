@@ -1,47 +1,38 @@
-# Controller Parameters
+## Controller and Identification Parameters
 
-This file lists the numerical controller settings omitted from Section IV-A of the manuscript. Parameter symbols follow the notation in the manuscript.
+All vehicle model parameters follow Hu *et al.* [5] (USV) and Ma *et al.* [42] (AUV). The outer- and inner-loop sampling periods are $T_o = 0.1\text{ s}$ and $T_i = 0.01\text{ s}$, with prediction and control horizons $N_p = N_{u,u} = N_{u,a} = 20$.
 
-## Augmented Nonlinear Model Predictive Control (ANMPCM)
+### 1. ANMPCM Parameters
+| Parameter | USV ($i = u$) | AUV ($i = a$) |
+| :--- | :--- | :--- |
+| Velocity reference lower bound $\xi_i^{\min}$ | $[0,\ -1]^T$ | $[-2,\ -0.5,\ -0.5]^T$ |
+| Velocity reference upper bound $\xi_i^{\max}$ | $[2,\ 1]^T$ | $[2,\ 0.5,\ 0.5]^T$ |
+| Reference increment lower bound $\Delta\xi_i^{\min}$ | $[-0.10,\ -0.05]^T$ | $[-0.05,\ -0.05,\ -0.05]^T$ |
+| Reference increment upper bound $\Delta\xi_i^{\max}$ | $[0.10,\ 0.05]^T$ | $[0.05,\ 0.05,\ 0.05]^T$ |
+| Stage & terminal tracking weight $Q_i$ | $\mathrm{diag}\{2,\ 8,\ 1\}$ | $\mathrm{diag}\{8,\ 8,\ 4,\ 1,\ 1.25\}$ |
+| Reference increment weight $R_i$ | $\mathrm{diag}\{1,\ 1\}$ | $\mathrm{diag}\{0.01,\ 0.01,\ 0.01\}$ |
+| Regularization factor $\epsilon_\xi$ | $10^{-6}$ | $10^{-6}$ |
+| Identified inner-response time constant $T_{\xi,i}$ (s) | $\mathrm{diag}\{0.1283,\ 0.1056\}$ | $\mathrm{diag}\{0.1253,\ 0.1105,\ 0.1058\}$ |
 
-| Parameter | USV | AUV |
-| --- | --- | --- |
-| Lower velocity-reference bound $\boldsymbol{\xi}_i^{\min}$ | $[0,-1]^{\mathrm T}$ | $[-2,-0.5,-0.5]^{\mathrm T}$ |
-| Upper velocity-reference bound $\boldsymbol{\xi}_i^{\max}$ | $[2,1]^{\mathrm T}$ | $[2,0.5,0.5]^{\mathrm T}$ |
-| Lower reference-increment bound $\Delta\boldsymbol{\xi}_i^{\min}$ | $[-0.10,-0.05]^{\mathrm T}$ | $[-0.05,-0.05,-0.05]^{\mathrm T}$ |
-| Upper reference-increment bound $\Delta\boldsymbol{\xi}_i^{\max}$ | $[0.10,0.05]^{\mathrm T}$ | $[0.05,0.05,0.05]^{\mathrm T}$ |
-| Tracking-error weight $\boldsymbol Q_i$ | $\operatorname{diag}(2,8,1)$ | $\operatorname{diag}(8,8,4,1,1.25)$ |
-| Reference-increment weight $\boldsymbol R_i$ | $\operatorname{diag}(1,1)$ | $\operatorname{diag}(0.01,0.01,0.01)$ |
-| Terminal tracking-error weight | $\boldsymbol Q_u$ | $\boldsymbol Q_a$ |
-| Reference regularization weight $\epsilon_\xi$ | $10^{-6}$ | $10^{-6}$ |
-| Identified inner-response time constants $\boldsymbol T_{\xi,i}$ (s) | $\operatorname{diag}(0.1283,0.1056)$ | $\operatorname{diag}(0.1253,0.1105,0.1058)$ |
+### 2. RCIS and NDO Parameters
+| Parameter | USV ($i = u$) | AUV ($i = a$) |
+| :--- | :--- | :--- |
+| Normalization matrix $E_i$ | $\mathrm{diag}\{0.10,\ 0.04\}$ | $\mathrm{diag}\{0.10,\ 0.03,\ 0.04\}$ |
+| Integral sliding-surface gain $\Lambda_i$ | $5I_2$ | $5I_3$ |
+| Adaptive reset lower bound $\omega_i^{\min}$ | $0$ | $0$ |
+| Tracking-error decay weight $a_{e,i}$ | $1$ | $1$ |
+| Reference-step decay weight $a_{\Delta,i}$ | $[1,\ 2.5]^T$ | $[1,\ 2.5,\ 2.5]^T$ |
+| Reference-step scaling vector $\delta_{\xi,i}$ | $[0.05,\ 0.05]^T$ | $[0.05,\ 0.05,\ 0.05]^T$ |
+| Reaching-law linear gain $K_{1,i}$ | $I_2$ | $I_3$ |
+| Reaching-law nonlinear gain $K_{2,i}$ | $\mathrm{diag}\{1.5,\ 3\}$ | $\mathrm{diag}\{1.5,\ 3,\ 3\}$ |
+| Fractional exponent $\gamma_{ij}$ | $0.6$ (all actuated channels) | $0.6$ (all actuated channels) |
+| NDO gain matrix $K_{o,i}$ | $\mathrm{diag}\{2,\ 20,\ 2\}$ | $\mathrm{diag}\{2,\ 20,\ 20,\ 2,\ 2\}$ |
 
-## Reference-Compensated Integral Sliding-Mode Control (RCIS)
-
-| Parameter | USV | AUV |
-| --- | --- | --- |
-| Velocity-error normalization matrix $\boldsymbol E_i$ | $\operatorname{diag}(0.10,0.04)$ | $\operatorname{diag}(0.10,0.03,0.04)$ |
-| Integral gain $\boldsymbol\Lambda_i$ | $5\boldsymbol I_2$ | $5\boldsymbol I_3$ |
-| Minimum compensation ratio $\boldsymbol\omega_i^{\min}$ | $[0,0]^{\mathrm T}$ | $[0,0,0]^{\mathrm T}$ |
-| Error weight $\boldsymbol a_{e,i}$ | $[1,1]^{\mathrm T}$ | $[1,1,1]^{\mathrm T}$ |
-| Reference-increment weight $\boldsymbol a_{\Delta,i}$ | $[1,2.5]^{\mathrm T}$ | $[1,2.5,2.5]^{\mathrm T}$ |
-| Reference-increment scale $\boldsymbol\delta_{\xi,i}$ | $[0.05,0.05]^{\mathrm T}$ | $[0.05,0.05,0.05]^{\mathrm T}$ |
-| Linear reaching-law gain $\boldsymbol K_{1,i}$ | $\boldsymbol I_2$ | $\boldsymbol I_3$ |
-| Nonlinear reaching-law gain $\boldsymbol K_{2,i}$ | $\operatorname{diag}(1.5,3)$ | $\operatorname{diag}(1.5,3,3)$ |
-| Reaching-law exponent $\gamma_{ij}$ | $0.6$ for every actuated channel | $0.6$ for every actuated channel |
-
-## Nonlinear Disturbance Observer (NDO)
-
-| Parameter | USV | AUV |
-| --- | --- | --- |
-| Observer gain $\boldsymbol K_{o,i}$ | $\operatorname{diag}(2,20,2)$ | $\operatorname{diag}(2,20,20,2,2)$ |
-
-## Task Envelope Command Governor (TECG)
-
+### 3. TECG Parameters (AUV Only)
 | Parameter | Value |
-| --- | --- |
-| Envelope slack penalty $w_s$ | $10^4$ |
-| Deviation penalty $w_c$ | $1$ |
+| :--- | :--- |
+| Envelope slack weight $w_s$ | $10^4$ |
+| Nominal deviation weight $w_c$ | $1$ |
 | Activation tolerance $\delta_a$ | $10^{-8}$ |
-| Task-error nondegradation tolerance $\varepsilon_P$ | $10^{-5}\,\mathrm{m}$ |
-| Reference-adjustment normalization matrix $\boldsymbol D_{\Delta\nu}$ | $\operatorname{diag}(0.05,0.05,0.05)$ |
+| Nondegradation tolerance $\epsilon_P$ | $10^{-5}$ |
+| Deviation normalizer $D_{\Delta\nu}$ | $\mathrm{diag}\{0.05,\ 0.05,\ 0.05\}$ |
